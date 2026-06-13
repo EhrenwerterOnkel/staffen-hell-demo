@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benno Staffen GmbH · Gas · Wasser · Heizung · Schwäbisch Gmünd</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:    oklch(0.98 0.003 220);
+  --bg2:   oklch(0.95 0.004 220);
+  --bg3:   oklch(0.91 0.006 220);
+  --line:  oklch(0.86 0.006 220);
+  --ink:   oklch(0.18 0.014 240);
+  --muted: oklch(0.48 0.012 230);
+  --blue:  oklch(0.50 0.15 245);
+  --blue2: oklch(0.42 0.16 245);
+  --sky:   oklch(0.80 0.10 245);
+  --ease:  cubic-bezier(.22,1,.36,1);
+  --ff:    'Archivo',system-ui,sans-serif;
+  --fser:  'Instrument Serif',Georgia,serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--ff);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+
+.demo-bar{background:var(--blue);color:#fff;text-align:center;padding:.55rem 1rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;position:relative;z-index:300}
+
+nav{position:fixed;inset:0 0 auto 0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 6vw;transition:background .4s,padding .4s}
+nav.scrolled{background:oklch(0.98 0.003 220 / .95);backdrop-filter:blur(16px);padding:.9rem 6vw;border-bottom:1px solid var(--line)}
+.logo{font-family:var(--ff);font-size:1.1rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:.7rem;color:var(--ink)}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.nlinks{display:flex;gap:2.5rem;list-style:none}
+.nlinks a{font-size:.8rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);transition:color .2s}
+.nlinks a:hover{color:var(--blue)}
+.nbtn{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--blue);padding:.65rem 1.5rem;border-radius:3px;transition:background .2s,transform .2s var(--ease)}
+.nbtn:hover{background:var(--blue2);transform:translateY(-2px)}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
+.burger span{width:24px;height:2px;background:var(--ink);transition:.3s}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;padding-top:60px}
+.hero-l{display:flex;flex-direction:column;justify-content:center;padding:5rem 4vw 5rem 6vw;background:var(--bg)}
+.h-tag{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:2rem;display:flex;align-items:center;gap:.8rem}
+.h-tag::before{content:'';width:2rem;height:2px;background:var(--blue)}
+h1{font-family:var(--ff);font-weight:900;font-size:clamp(2.8rem,5vw,4.8rem);line-height:.93;letter-spacing:-.03em;text-transform:uppercase;margin-bottom:2rem;text-wrap:balance;color:var(--ink)}
+h1 em{font-style:normal;color:var(--blue)}
+.hdesc{font-size:1.02rem;line-height:1.75;color:var(--muted);max-width:44ch;margin-bottom:2.5rem}
+.hactions{display:flex;gap:1.2rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1rem 2rem;border-radius:3px;transition:transform .25s var(--ease),box-shadow .25s,background .2s}
+.btn-fill{background:var(--blue);color:#fff}
+.btn-fill:hover{background:var(--blue2);transform:translateY(-2px);box-shadow:0 10px 28px oklch(0.50 0.15 245 / .2)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--muted)}
+.btn-ghost:hover{border-color:var(--blue);color:var(--blue)}
+.stats{display:flex;gap:2.5rem;margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.stat-n{font-family:var(--ff);font-weight:900;font-size:2.2rem;color:var(--blue);display:block;letter-spacing:-.02em}
+.stat-l{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:.2rem;display:block}
+
+.hero-r{background:var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 3rem;gap:2rem}
+.hero-checklist{display:flex;flex-direction:column;gap:1rem;width:100%;max-width:320px}
+.hc-item{display:flex;align-items:center;gap:1rem;background:oklch(1 0 0 / .08);border-radius:6px;padding:1rem 1.2rem;border:1px solid oklch(1 0 0 / .12)}
+.hc-check{width:28px;height:28px;border-radius:50%;background:oklch(1 0 0 / .15);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.hc-text{font-size:.88rem;font-weight:600;color:#fff}
+.hero-cta-box{background:oklch(1 0 0 / .1);border:1px solid oklch(1 0 0 / .2);border-radius:8px;padding:1.5rem;text-align:center;width:100%;max-width:320px}
+.hero-cta-label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:oklch(1 0 0 / .6);margin-bottom:.5rem}
+.hero-cta-phone{font-size:1.8rem;font-weight:900;color:#fff;letter-spacing:-.02em}
+
+/* SERVICES */
+.services{padding:7rem 6vw;background:var(--bg)}
+.section-label{font-size:.7rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:1.2rem;display:flex;align-items:center;gap:.7rem}
+.section-label::before{content:'';width:1.5rem;height:2px;background:var(--blue)}
+h2{font-family:var(--ff);font-weight:900;font-size:clamp(1.9rem,3.2vw,2.8rem);letter-spacing:-.03em;text-transform:uppercase;line-height:1.02;margin-bottom:3.5rem;color:var(--ink);text-wrap:balance}
+h2 em{font-style:normal;color:var(--blue)}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.svc-card{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:2.2rem 1.8rem;transition:.3s var(--ease)}
+.svc-card:hover{border-color:var(--blue);transform:translateY(-4px);box-shadow:0 12px 32px oklch(0.50 0.15 245 / .08)}
+.svc-icon{font-size:2.2rem;margin-bottom:1.2rem}
+.svc-title{font-weight:800;font-size:1.05rem;letter-spacing:-.01em;margin-bottom:.7rem;color:var(--ink)}
+.svc-desc{font-size:.86rem;line-height:1.65;color:var(--muted)}
+
+/* ABOUT */
+.about{padding:7rem 6vw;background:var(--bg2);display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.about-content h2{margin-bottom:1.5rem}
+.about-text{font-size:.95rem;line-height:1.8;color:var(--muted)}
+.about-text p+p{margin-top:1rem}
+.about-nums{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.5rem}
+.anum{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1.4rem;text-align:center}
+.anum-n{font-size:2rem;font-weight:900;color:var(--blue);letter-spacing:-.02em}
+.anum-l{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+/* CONTACT */
+.contact{padding:7rem 6vw;background:var(--bg)}
+.contact-inner{max-width:680px;margin:0 auto;text-align:center}
+.contact-inner h2{margin-bottom:1rem}
+.contact-sub{font-size:.98rem;color:var(--muted);margin-bottom:3rem;max-width:46ch;margin-left:auto;margin-right:auto;line-height:1.7}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;text-align:left;margin-bottom:3rem}
+.cinfo{background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:1.3rem 1.5rem}
+.cinfo-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.4rem}
+.cinfo-val{font-size:.95rem;font-weight:600;color:var(--ink)}
+form{display:flex;flex-direction:column;gap:1rem;text-align:left}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+input,textarea{width:100%;background:var(--bg2);border:1.5px solid var(--line);border-radius:4px;padding:.9rem 1.1rem;font:inherit;font-size:.92rem;color:var(--ink);transition:border-color .2s,box-shadow .2s;resize:vertical}
+input::placeholder,textarea::placeholder{color:var(--muted)}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px oklch(0.50 0.15 245 / .1)}
+textarea{min-height:130px}
+.form-btn{background:var(--blue);color:#fff;border:none;padding:1.1rem 2.5rem;font:inherit;font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:3px;cursor:pointer;transition:background .2s,transform .2s var(--ease);align-self:flex-start}
+.form-btn:hover{background:var(--blue2);transform:translateY(-2px)}
+.modal-note{font-size:.8rem;color:var(--muted);line-height:1.5;padding:1rem;background:oklch(0.50 0.15 245 / .05);border:1px solid oklch(0.50 0.15 245 / .15);border-radius:4px}
+
+footer{background:var(--ink);color:oklch(0.75 0.01 230);padding:2.5rem 6vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.foot-copy{font-size:.78rem}
+.foot-links{display:flex;gap:2rem}
+.foot-links a{font-size:.75rem;color:oklch(0.75 0.01 230);transition:color .2s}
+.foot-links a:hover{color:#fff}
+.legal{padding:6rem 6vw;max-width:800px;margin:0 auto}
+.legal h3{font-size:1.3rem;font-weight:800;margin-bottom:1.5rem;margin-top:2.5rem;color:var(--ink)}
+.legal h3:first-child{margin-top:0}
+.legal p,.legal address{font-size:.9rem;line-height:1.8;color:var(--muted);font-style:normal}
+
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .about{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .nlinks{display:none}
+  .burger{display:flex}
+}
+@media(max-width:600px){
+  .services-grid{grid-template-columns:1fr}
+  h1{font-size:2.4rem}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">⚡ DEMO-WEBSITE — Noch nicht live · Nur zur Ansicht</div>
+
+<nav id="nav">
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Staffen GmbH
+  </div>
+  <ul class="nlinks">
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#ueber-uns">Über uns</a></li>
+    <li><a href="#kontakt">Kontakt</a></li>
+  </ul>
+  <a href="#kontakt" class="nbtn">Termin anfragen</a>
+  <div class="burger"><span></span><span></span><span></span></div>
+</nav>
+
+<section class="hero">
+  <div class="hero-l">
+    <div class="h-tag">Ihr SHK-Fachbetrieb · Schwäbisch Gmünd</div>
+    <h1>Gas.<br>Wasser.<br><em>Heizung.</em></h1>
+    <p class="hdesc">Verlässlicher Handwerksbetrieb für Gasinstallationen, Wasser und Heizungsanlagen. Direkt aus Schwäbisch Gmünd — sauber, pünktlich, fair berechnet.</p>
+    <div class="hactions">
+      <a href="#kontakt" class="btn btn-fill">Angebot anfragen</a>
+      <a href="#leistungen" class="btn btn-ghost">Leistungen →</a>
+    </div>
+    <div class="stats">
+      <div><span class="stat-n">30+</span><span class="stat-l">Jahre Erfahrung</span></div>
+      <div><span class="stat-n">24h</span><span class="stat-l">Notdienst</span></div>
+      <div><span class="stat-n">100%</span><span class="stat-l">Innungsbetrieb</span></div>
+    </div>
+  </div>
+  <div class="hero-r">
+    <div class="hero-checklist">
+      <div class="hc-item"><div class="hc-check">✓</div><div class="hc-text">Gas- & Wasserinstallationen</div></div>
+      <div class="hc-item"><div class="hc-check">✓</div><div class="hc-text">Heizungsanlagen & Wärmepumpen</div></div>
+      <div class="hc-item"><div class="hc-check">✓</div><div class="hc-text">Sanitär & Badezimmern</div></div>
+      <div class="hc-item"><div class="hc-check">✓</div><div class="hc-text">Wartung & Kundendienst</div></div>
+      <div class="hc-item"><div class="hc-check">🚨</div><div class="hc-text">Notdienst — immer erreichbar</div></div>
+    </div>
+    <div class="hero-cta-box">
+      <div class="hero-cta-label">Direkt anrufen</div>
+      <div class="hero-cta-phone">07171-66625</div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="leistungen">
+  <div class="section-label">Was wir machen</div>
+  <h2>Unsere <em>Leistungen</em></h2>
+  <div class="services-grid">
+    <div class="svc-card">
+      <div class="svc-icon">🔥</div>
+      <div class="svc-title">Gasinstallationen</div>
+      <p class="svc-desc">Installation, Wartung und Reparatur von Gasanlagen aller Art — vom Gasanschluss bis zur kompletten Hausgasanlage.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">💧</div>
+      <div class="svc-title">Wasserinstallationen</div>
+      <p class="svc-desc">Trinkwasser, Abwasser, Regenwasser — wir installieren und reparieren alle wasserführenden Leitungen fachgerecht.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">♨️</div>
+      <div class="svc-title">Heizungsanlagen</div>
+      <p class="svc-desc">Neues Heizsystem, Modernisierung oder Wärmepumpe — mit Beratung zu Fördermitteln und fachgerechter Installation.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🚿</div>
+      <div class="svc-title">Sanitär & Bäder</div>
+      <p class="svc-desc">Badneuinstallationen, Sanierungen und schnelle Reparaturen — auch tropfende Armaturen und defekte Duschen.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🔧</div>
+      <div class="svc-title">Wartung & Service</div>
+      <p class="svc-desc">Regelmäßige Wartung Ihrer Heizung und Wasseranlage verlängert die Lebensdauer und spart Energie und Kosten.</p>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon">🚨</div>
+      <div class="svc-title">Notdienst</div>
+      <p class="svc-desc">Rohrbruch, Heizungsausfall, Gasgeruch? Wir sind rund um die Uhr für Sie erreichbar — direkt aus Gmünd.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="ueber-uns">
+  <div class="about-content">
+    <div class="section-label">Über uns</div>
+    <h2>Handwerk mit <em>Tradition</em></h2>
+    <div class="about-text">
+      <p>Die Benno Staffen GmbH ist ein etablierter Handwerksbetrieb in Schwäbisch Gmünd. Als SHK-Innungsbetrieb stehen wir für Qualität nach DIN-Norm, transparente Preise und zuverlässigen Service.</p>
+      <p>Wir arbeiten mit Produkten namhafter Hersteller und bleiben durch regelmäßige Schulungen immer auf dem neuesten Stand — von klassischem Gasbrennwert bis zur modernen Wärmepumpe.</p>
+    </div>
+    <div class="about-nums">
+      <div class="anum"><div class="anum-n">30+</div><div class="anum-l">Jahre im Betrieb</div></div>
+      <div class="anum"><div class="anum-n">24h</div><div class="anum-l">Notdienst</div></div>
+      <div class="anum"><div class="anum-n">100%</div><div class="anum-l">Innungsbetrieb</div></div>
+      <div class="anum"><div class="anum-n">⭐</div><div class="anum-l">Kundenzufriedenheit</div></div>
+    </div>
+  </div>
+  <div style="background:var(--bg3);border-radius:12px;padding:3rem;display:flex;flex-direction:column;gap:1.5rem;border:1px solid var(--line)">
+    <div style="font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)">Warum Staffen?</div>
+    <div style="font-size:1.5rem;font-weight:900;color:var(--ink);line-height:1.2">Wir erscheinen pünktlich.<br>Wir arbeiten sauber.<br>Wir halten was wir versprechen.</div>
+    <div style="font-size:.9rem;color:var(--muted);line-height:1.7">Kein Wartenlassen, keine versteckten Kosten, kein Durcheinander hinterlassen. So arbeiten wir seit über 30 Jahren.</div>
+    <a href="#kontakt" class="btn btn-fill" style="align-self:flex-start">Jetzt anfragen →</a>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="contact-inner">
+    <div class="section-label" style="justify-content:center">Kontakt</div>
+    <h2>Direkt <em>anfragen</em></h2>
+    <p class="contact-sub">Wir melden uns innerhalb von 24 Stunden. Für Notfälle bitte direkt anrufen.</p>
+    <div class="contact-grid">
+      <div class="cinfo"><div class="cinfo-label">Telefon</div><div class="cinfo-val">07171-66625</div></div>
+      <div class="cinfo"><div class="cinfo-label">E-Mail</div><div class="cinfo-val">info@staffen-gmbh.de</div></div>
+      <div class="cinfo"><div class="cinfo-label">Adresse</div><div class="cinfo-val">Werrenwiesenstraße 42<br>73525 Schwäbisch Gmünd</div></div>
+      <div class="cinfo"><div class="cinfo-label">Öffnungszeiten</div><div class="cinfo-val">Mo–Fr 7:00–17:00 Uhr</div></div>
+    </div>
+    <form action="https://formsubmit.co/info@staffen-gmbh.de" method="POST">
+      <div class="form-row">
+        <input type="text" name="name" placeholder="Ihr Name" required>
+        <input type="tel" name="telefon" placeholder="Telefonnummer">
+      </div>
+      <input type="email" name="email" placeholder="Ihre E-Mail" required>
+      <input type="text" name="betreff" placeholder="Betreff (z.B. Heizungswartung, Rohrbruch…)">
+      <textarea name="nachricht" placeholder="Ihre Nachricht…"></textarea>
+      <p class="modal-note">Demo-Ansicht — Formular, Öffnungszeiten und Fotos werden vor dem Livegang gemeinsam ergänzt.</p>
+      <button type="submit" class="form-btn">Nachricht senden →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-copy">© 2026 Benno Staffen GmbH · Schwäbisch Gmünd</div>
+  <div class="foot-links">
+    <a href="#impressum">Impressum</a>
+    <a href="#datenschutz">Datenschutz</a>
+  </div>
+</footer>
+
+<section class="legal" id="impressum">
+  <h3>Impressum</h3>
+  <address>Benno Staffen GmbH · Werrenwiesenstraße 42 · 73525 Schwäbisch Gmünd<br>Tel: 07171-66625 · Fax: 07171-67036 · E-Mail: info@staffen-gmbh.de<br>Geschäftsführer: [Name ergänzen] · HRB [Nummer] Amtsgericht Ulm · USt-IdNr.: DE [Nummer]<br>Handwerkskammer Ulm · Gas- und Wasserinstallateur</address>
+  <h3>Streitschlichtung</h3>
+  <p>Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung bereit: https://ec.europa.eu/consumers/odr — Wir nehmen nicht an einem Streitbeilegungsverfahren teil (§ 36 VSBG).</p>
+</section>
+<section class="legal" id="datenschutz">
+  <h3>Datenschutzerklärung</h3>
+  <h3>1. Verantwortliche Stelle</h3>
+  <p>Benno Staffen GmbH, Werrenwiesenstraße 42, 73525 Schwäbisch Gmünd, Tel: 07171-66625, info@staffen-gmbh.de</p>
+  <h3>2. Allgemeines</h3><p>Keine Tracking-Cookies, keine Analyse- oder Werbedienste. Verarbeitung nur nach DSGVO + BDSG.</p>
+  <h3>3. Hosting (Netlify)</h3><p>Netlify, Inc., 512 2nd Street, San Francisco, CA 94107, USA. Verbindungsdaten in Serverlogfiles. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO. EU-US Data Privacy Framework zertifiziert. Speicherdauer: max. 30 Tage.</p>
+  <h3>4. Kontaktformular</h3><p>Rechtsgrundlage: Art. 6 Abs. 1 lit. b DSGVO. Formulardaten über FormSubmit.co (Art. 28 DSGVO). Keine Weitergabe an Dritte.</p>
+  <h3>5. Betroffenenrechte</h3><p>Art. 15–21 DSGVO (Auskunft, Berichtigung, Löschung, Einschränkung, Übertragbarkeit, Widerspruch)</p>
+  <h3>6. Beschwerderecht</h3><p>Landesbeauftragter für Datenschutz BW, Postfach 10 29 32, 70025 Stuttgart, www.baden-wuerttemberg.datenschutz.de</p>
+</section>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>60),{passive:true});
+</script>
+</body>
+</html>
